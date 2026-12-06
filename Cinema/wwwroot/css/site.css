@@ -1,0 +1,88 @@
+/* Палітра кінотеатру: глибокий фіолетово-синій + бурштиновий акцент */
+:root {
+    --cin-dark: #1e1b3a;
+    --cin-mid: #3b2f6b;
+    --cin-accent: #f5a524;
+    --cin-accent-dark: #d98b0b;
+    --cin-bg: #f6f5fb;
+}
+
+html { font-size: 15px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+body { background: var(--cin-bg); color: #24223a; }
+
+h1, h2, h3, h4, h5 { color: var(--cin-dark); }
+
+.text-accent { color: var(--cin-accent) !important; }
+
+/* Навігація */
+.navbar-cinema {
+    background: linear-gradient(90deg, var(--cin-dark), var(--cin-mid));
+    box-shadow: 0 4px 18px rgba(30, 27, 58, .25);
+}
+.navbar-cinema .nav-link { border-radius: 999px; padding: .4rem .9rem !important; }
+.navbar-cinema .nav-link:hover { background: rgba(255, 255, 255, .08); }
+.navbar-cinema .nav-link.active {
+    background: var(--cin-accent);
+    color: var(--cin-dark) !important;
+    font-weight: 600;
+}
+
+/* Банер секції Header */
+.page-header {
+    background: linear-gradient(120deg, var(--cin-mid), #5a3f8f);
+    color: #fff;
+    padding: 1.5rem 0;
+    margin-top: -1.5rem;
+}
+.page-header h1 { color: #fff; }
+
+/* Картки */
+.card-cinema {
+    border: 0;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(30, 27, 58, .08);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.card-cinema.card { overflow: hidden; }
+.card-cinema:hover { box-shadow: 0 10px 28px rgba(30, 27, 58, .14); }
+.card-cinema.sold-out { border: 2px solid var(--bs-danger) !important; background: #fff5f5; }
+.card-link { text-decoration: none; color: inherit; }
+.card-link:hover { transform: translateY(-3px); }
+.price { font-size: 1.25rem; font-weight: 700; color: var(--cin-dark); }
+.badge-3d { background: var(--cin-mid); color: #fff; }
+
+.icon-circle {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(245, 165, 36, .15); color: var(--cin-accent-dark); font-size: 1.5rem;
+}
+
+/* Таблиця */
+.table-cinema th { background: var(--cin-dark) !important; color: #fff !important; font-weight: 600; }
+.table { --bs-table-bg: transparent; }
+
+/* Кнопки */
+.btn-outline-cinema { border-color: var(--cin-mid); color: var(--cin-mid); }
+.btn-outline-cinema:hover, .btn-outline-cinema.active {
+    background: var(--cin-mid) !important; color: #fff !important; border-color: var(--cin-mid) !important;
+}
+.view-switch .btn:first-child { border-radius: 999px 0 0 999px; }
+.view-switch .btn:last-child { border-radius: 0 999px 999px 0; }
+.btn-accent { background: var(--cin-accent); color: var(--cin-dark); font-weight: 600; border: 0; }
+.btn-accent:hover { background: var(--cin-accent-dark); color: var(--cin-dark); }
+
+/* Герой головної сторінки */
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(245, 165, 36, .35), transparent 40%),
+        linear-gradient(135deg, var(--cin-dark), var(--cin-mid));
+    box-shadow: 0 12px 32px rgba(30, 27, 58, .3);
+}
+.hero h1 { color: #fff; }
+.hero-pill { background: rgba(255, 255, 255, .15); }
+
+/* Підвал */
+.footer-cinema { background: var(--cin-dark); color: rgba(255, 255, 255, .75); font-size: .9rem; }

@@ -1,0 +1,46 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<section class="hero rounded-4 p-4 p-md-5 mb-4 text-white">
+    <div class="col-lg-8">
+        <span class="badge rounded-pill hero-pill mb-3"><i class="bi bi-stars"></i> Нові прем'єри щотижня</span>
+        <h1 class="display-5 fw-bold">Кіно, яке хочеться дивитися на великому екрані</h1>
+        <p class="lead opacity-75">Розклад сеансів, зали IMAX і VIP, квитки за кілька кліків.</p>
+        <a class="btn btn-accent btn-lg rounded-pill px-4" asp-page="/Screenings/Index">
+            <i class="bi bi-ticket-perforated"></i> Дивитися розклад
+        </a>
+    </div>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <a class="card card-cinema card-link h-100" asp-page="/Screenings/Index">
+            <div class="card-body">
+                <div class="icon-circle"><i class="bi bi-ticket-perforated"></i></div>
+                <h5 class="card-title mt-3">Сеанси</h5>
+                <p class="card-text text-secondary">Повний розклад у вигляді таблиці або карток.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col">
+        <a class="card card-cinema card-link h-100" asp-page="/Halls/Index">
+            <div class="card-body">
+                <div class="icon-circle"><i class="bi bi-door-open"></i></div>
+                <h5 class="card-title mt-3">Зали</h5>
+                <p class="card-text text-secondary">IMAX, VIP і затишні камерні зали.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col">
+        <a class="card card-cinema card-link h-100" asp-page="/Contacts">
+            <div class="card-body">
+                <div class="icon-circle"><i class="bi bi-telephone"></i></div>
+                <h5 class="card-title mt-3">Контакти</h5>
+                <p class="card-text text-secondary">Адреса, телефон каси та години роботи.</p>
+            </div>
+        </a>
+    </div>
+</div>
