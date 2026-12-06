@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,10 +10,10 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark navbar-cinema mb-4">
+        <nav class="navbar navbar-expand-sm navbar-cinema border-bottom mb-4">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-page="/Index">
-                    <i class="bi bi-film text-accent"></i> Кінотеатр «Зоряний»
+                    <span class="brand-mark">З</span> ЗОРЯНИЙ <small class="brand-sub">кінотеатр</small>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#mainMenu" aria-controls="mainMenu"
@@ -36,7 +36,7 @@
         </main>
     </div>
 
-    <footer class="footer-cinema py-3 mt-auto">
+    <footer class="footer-cinema border-top py-3 mt-auto">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
             <span>&copy; @DateTime.Now.Year – Кінотеатр «Зоряний»</span>
             <span><i class="bi bi-geo-alt"></i> м. Київ, вул. Кінематографістів, 1</span>

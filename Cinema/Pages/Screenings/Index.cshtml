@@ -8,28 +8,27 @@
 @section Header {
     <div class="page-header mb-4">
         <div class="container">
-            <h1 class="h3 mb-1"><i class="bi bi-ticket-perforated"></i> Розклад сеансів</h1>
-            <p class="mb-0 opacity-75">Оберіть фільм і час. Сеанси без вільних місць позначено «Аншлаг».</p>
+            <h1 class="h3 mb-1">Розклад сеансів</h1>
+            <p class="mb-0 text-body-secondary">Ціни вказано за один квиток. Якщо місць немає – сеанс позначено «Аншлаг».</p>
         </div>
     </div>
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h4 mb-0">Сеанси <span class="badge rounded-pill text-bg-secondary">@Model.Screenings.Count</span></h2>
-    <div class="btn-group view-switch" role="group" aria-label="Подання">
-        <a class="btn btn-outline-cinema @(view == "table" ? "active" : "")" asp-route-view="table">
-            <i class="bi bi-table"></i> Таблиця
+    <h2 class="h5 mb-0">Усього сеансів: @Model.Screenings.Count</h2>
+    <div class="btn-group" role="group" aria-label="Подання">
+        <a class="btn btn-sm btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">
+            Таблиця
         </a>
-        <a class="btn btn-outline-cinema @(view == "cards" ? "active" : "")" asp-route-view="cards">
-            <i class="bi bi-grid-3x3-gap"></i> Картки
+        <a class="btn btn-sm btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">
+            Картки
         </a>
     </div>
 </div>
 
 @if (Model.Screenings.Count == 0)
 {
-    <div class="alert alert-light border text-center py-5 shadow-sm">
-        <i class="bi bi-camera-reels fs-1 d-block mb-2 text-secondary"></i>
+    <div class="alert alert-secondary text-center py-4">
         Записів немає
     </div>
 }
@@ -44,9 +43,9 @@ else if (view == "cards")
 }
 else
 {
-    <div class="table-responsive card-cinema rounded-4">
-        <table class="table table-striped table-hover align-middle mb-0">
-            <thead class="table-cinema">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
                 <tr>
                     <th>#</th>
                     <th>Фільм</th>
@@ -64,7 +63,7 @@ else
                     <td>@s.Id</td>
                     <td>
                         @s.MovieTitle
-                        @if (s.Is3D) { <span class="badge badge-3d ms-1">3D</span> }
+                        @if (s.Is3D) { <span class="badge text-bg-secondary ms-1">3D</span> }
                     </td>
                     <td>@s.HallName</td>
                     <td>@s.StartTime.ToString("dd.MM.yyyy")</td>
@@ -73,7 +72,7 @@ else
                     <td class="text-end">
                         @if (s.IsSoldOut)
                         {
-                            <span class="badge text-bg-danger"><i class="bi bi-fire"></i> Аншлаг</span>
+                            <span class="badge text-bg-danger">Аншлаг</span>
                         }
                         else
                         {
